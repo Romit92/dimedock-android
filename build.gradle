@@ -1,13 +1,1 @@
-plugins { id 'com.android.application' }
-android {
-  namespace 'app.dimedock'
-  compileSdk 34
-  defaultConfig { applicationId 'app.dimedock'; minSdk 24; targetSdk 34; versionCode 5; versionName '1.1' }
-  def ks = new Properties()
-  def ksf = rootProject.file('keystore.properties')
-  if (ksf.exists()) ksf.withInputStream { ks.load(it) }
-  signingConfigs { rel { if (ksf.exists()) { storeFile rootProject.file(ks['storeFile']); storePassword ks['storePassword']; keyAlias ks['keyAlias']; keyPassword ks['keyPassword'] } } }
-  buildTypes { release { signingConfig signingConfigs.rel; minifyEnabled false } }
-  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-}
-dependencies { implementation 'androidx.webkit:webkit:1.8.0'; implementation 'androidx.appcompat:appcompat:1.6.1' }
+plugins { id 'com.android.application' version '8.2.2' apply false }
